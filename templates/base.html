@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QLily - Plateforme de Pricing d'Options{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="{{ url_for('static', filename='images/logo-qlily.png') }}" alt="QLily Logo" class="logo">
+                <span class="brand-name">By Lamya Morchide</span>
+                <span class="brand-tagline">Quantitative Analytics Platform</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+                    <i class="fas fa-chart-line"></i> Pricing d'Options
+                </a>
+                <a href="{{ url_for('distributions') }}"
+                    class="nav-link {% if request.endpoint == 'distributions' %}active{% endif %}">
+                    <i class="fas fa-chart-bar"></i> Distributions
+                </a>
+                <a href="{{ url_for('mgb') }}" class="nav-link {% if request.endpoint == 'mgb' %}active{% endif %}">
+                    <i class="fas fa-project-diagram"></i> MGB
+                </a>
+                <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">
+                    <i class="fas fa-info-circle"></i> À Propos
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- Custom JS -->
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

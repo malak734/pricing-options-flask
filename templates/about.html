@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}À Propos - QLily{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <img src="{{ url_for('static', filename='images/logo-qlily.png') }}" alt="QLily Logo" class="about-logo">
+        <h1>QLily - Plateforme de Pricing d'Options Européennes</h1>
+        <p class="tagline">Valorisation par Méthodes Analytiques et Stochastiques</p>
+    </div>
+
+    <div class="about-content">
+        <!-- Project Overview -->
+        <section class="about-section">
+            <h2><i class="fas fa-info-circle"></i> À Propos du Projet</h2>
+            <div class="section-content">
+                <p>
+                    <strong>QLily</strong> est une plateforme professionnelle de valorisation d'options européennes
+                    qui combine les méthodes analytiques et stochastiques pour fournir des prix précis et des
+                    analyses de risque complètes.
+                </p>
+                <p>
+                    Cette plateforme implémente deux approches complémentaires :
+                </p>
+                <ul>
+                    <li><strong>Méthode Analytique :</strong> Formule de Black-Scholes pour des calculs instantanés et
+                        précis</li>
+                    <li><strong>Méthode Stochastique :</strong> Simulation de Monte Carlo avec technique de variables
+                        antithétiques</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Black-Scholes Model -->
+        <section class="about-section">
+            <h2><i class="fas fa-book"></i> Modèle de Black-Scholes</h2>
+            <div class="section-content">
+                <p>
+                    Le modèle de Black-Scholes est la pierre angulaire de la théorie moderne du pricing d'options.
+                    Il fournit une formule fermée pour valoriser les options européennes.
+                </p>
+
+                <h3>Formule pour une Option Call</h3>
+                <div class="formula-box">
+                    C = S₀·N(d₁) - K·e⁻ʳᵀ·N(d₂)
+                </div>
+
+                <h3>Formule pour une Option Put</h3>
+                <div class="formula-box">
+                    P = K·e⁻ʳᵀ·N(-d₂) - S₀·N(-d₁)
+                </div>
+
+                <p>Où :</p>
+                <div class="formula-box">
+                    d₁ = [ln(S₀/K) + (r + σ²/2)·T] / (σ·√T)<br>
+                    d₂ = d₁ - σ·√T
+                </div>
+
+                <div class="params-legend">
+                    <div class="param-item">
+                        <strong>S₀</strong> : Prix actuel du sous-jacent
+                    </div>
+                    <div class="param-item">
+                        <strong>K</strong> : Prix d'exercice (strike)
+                    </div>
+                    <div class="param-item">
+                        <strong>T</strong> : Temps jusqu'à l'échéance
+                    </div>
+                    <div class="param-item">
+                        <strong>r</strong> : Taux d'intérêt sans risque
+                    </div>
+                    <div class="param-item">
+                        <strong>σ</strong> : Volatilité du sous-jacent
+                    </div>
+                    <div class="param-item">
+                        <strong>N(·)</strong> : Fonction de répartition de la loi normale
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monte Carlo Method -->
+        <section class="about-section">
+            <h2><i class="fas fa-random"></i> Méthode de Monte Carlo</h2>
+            <div class="section-content">
+                <p>
+                    La simulation de Monte Carlo est une méthode numérique qui estime le prix d'une option
+                    en simulant un grand nombre de trajectoires possibles du prix du sous-jacent.
+                </p>
+
+                <h3>Simulation du Prix Final</h3>
+                <div class="formula-box">
+                    Sᴛ = S₀·exp[(r - σ²/2)·T + σ·√T·Z]
+                </div>
+
+                <p>Où <strong>Z</strong> est une variable aléatoire suivant une loi normale standard N(0,1).</p>
+
+                <h3>Variables Antithétiques</h3>
+                <p>
+                    Pour améliorer l'efficacité, nous utilisons la technique des variables antithétiques :
+                    pour chaque simulation avec Z, nous générons aussi une simulation avec -Z.
+                    Cette approche réduit la variance et améliore la convergence.
+                </p>
+
+                <h3>Calcul du Prix</h3>
+                <div class="formula-box">
+                    Prix = e⁻ʳᵀ · moyenne(payoff)
+                </div>
+
+                <p>Où le payoff dépend du type d'option :</p>
+                <ul>
+                    <li><strong>Call :</strong> max(Sᴛ - K, 0)</li>
+                    <li><strong>Put :</strong> max(K - Sᴛ, 0)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Greeks -->
+        <section class="about-section">
+            <h2><i class="fas fa-chart-line"></i> Les Greeks</h2>
+            <div class="section-content">
+                <p>
+                    Les Greeks mesurent la sensibilité du prix d'une option aux variations de différents paramètres.
+                    Ils sont essentiels pour la gestion du risque.
+                </p>
+
+                <div class="greeks-explanation">
+                    <div class="greek-explain">
+                        <h3><i class="fas fa-delta"></i> Delta (Δ)</h3>
+                        <p>
+                            Mesure la sensibilité du prix de l'option aux variations du prix du sous-jacent.
+                            <br><strong>Range :</strong> [0, 1] pour Call, [-1, 0] pour Put
+                        </p>
+                    </div>
+
+                    <div class="greek-explain">
+                        <h3><i class="fas fa-chart-line"></i> Gamma (Γ)</h3>
+                        <p>
+                            Mesure le taux de variation du Delta. C'est la convexité de l'option.
+                            <br><strong>Usage :</strong> Gestion du risque de couverture dynamique
+                        </p>
+                    </div>
+
+                    <div class="greek-explain">
+                        <h3><i class="fas fa-wave-square"></i> Vega (ν)</h3>
+                        <p>
+                            Mesure la sensibilité du prix de l'option aux variations de la volatilité.
+                            <br><strong>Usage :</strong> Trading de volatilité
+                        </p>
+                    </div>
+
+                    <div class="greek-explain">
+                        <h3><i class="fas fa-clock"></i> Theta (Θ)</h3>
+                        <p>
+                            Mesure la décroissance de la valeur de l'option avec le temps (time decay).
+                            <br><strong>Note :</strong> Généralement négatif (l'option perd de la valeur)
+                        </p>
+                    </div>
+
+                    <div class="greek-explain">
+                        <h3><i class="fas fa-percentage"></i> Rho (ρ)</h3>
+                        <p>
+                            Mesure la sensibilité du prix de l'option aux variations du taux d'intérêt.
+                            <br><strong>Impact :</strong> Plus important pour les options long terme
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="about-section">
+            <h2><i class="fas fa-star"></i> Fonctionnalités</h2>
+            <div class="section-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-calculator feature-icon"></i>
+                        <h3>Calculs Précis</h3>
+                        <p>Utilisation de formules analytiques et simulations stochastiques avancées</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-chart-area feature-icon"></i>
+                        <h3>Visualisations Interactives</h3>
+                        <p>Graphiques dynamiques pour tous les Greeks avec Plotly.js</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-sliders-h feature-icon"></i>
+                        <h3>Paramètres Ajustables</h3>
+                        <p>Contrôle en temps réel de tous les paramètres du modèle</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-bolt feature-icon"></i>
+                        <h3>Performances Optimales</h3>
+                        <p>Calculs rapides et interface réactive</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack -->
+        <section class="about-section">
+            <h2><i class="fas fa-code"></i> Technologies Utilisées</h2>
+            <div class="section-content">
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <strong>Backend :</strong> Python, Flask, NumPy, SciPy
+                    </div>
+                    <div class="tech-item">
+                        <strong>Frontend :</strong> HTML5, CSS3, JavaScript
+                    </div>
+                    <div class="tech-item">
+                        <strong>Visualisation :</strong> Plotly.js
+                    </div>
+                    <div class="tech-item">
+                        <strong>Modèles :</strong> Black-Scholes, Monte Carlo avec variables antithétiques
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

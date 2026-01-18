@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}QLily - Simulateur de Distributions{% endblock %}
+
+{% block content %}
+<div class="distributions-container">
+    <!-- Left Panel - Distribution Selector -->
+    <div class="panel dist-selector-panel">
+        <div class="panel-header">
+            <h2><i class="fas fa-chart-bar"></i> Distributions de Probabilité</h2>
+        </div>
+        <div class="panel-body">
+            <!-- Category Tabs -->
+            <div class="dist-category-tabs">
+                <button class="dist-tab active" data-category="continuous">
+                    Lois Continues
+                </button>
+                <button class="dist-tab" data-category="discrete">
+                    Lois Discrètes
+                </button>
+                <button class="dist-tab" data-category="extreme">
+                    Lois Extrêmes
+                </button>
+            </div>
+
+            <!-- Distribution Lists -->
+            <div class="dist-lists">
+                <!-- Continuous Distributions -->
+                <div class="dist-list active" id="continuous-list">
+                    <button class="dist-list-item" data-dist="normal">
+                        <i class="fas fa-square-root-alt"></i> Loi Normale (Gaussienne)
+                    </button>
+                    <button class="dist-list-item" data-dist="lognormal">
+                        <i class="fas fa-chart-area"></i> Loi Log-Normale
+                    </button>
+                    <button class="dist-list-item" data-dist="student">
+                        <i class="fas fa-wave-square"></i> Loi de Student (t)
+                    </button>
+                    <button class="dist-list-item" data-dist="chi2">
+                        <i class="fas fa-superscript"></i> Loi du Chi-2
+                    </button>
+                    <button class="dist-list-item" data-dist="beta">
+                        <i class="fas fa-bezier-curve"></i> Loi Beta
+                    </button>
+                    <button class="dist-list-item" data-dist="uniform">
+                        <i class="fas fa-equals"></i> Loi Uniforme
+                    </button>
+                    <button class="dist-list-item" data-dist="exponential">
+                        <i class="fas fa-chart-line"></i> Loi Exponentielle
+                    </button>
+                    <button class="dist-list-item" data-dist="gamma">
+                        <i class="fas fa-signal"></i> Loi Gamma
+                    </button>
+                    <button class="dist-list-item" data-dist="weibull">
+                        <i class="fas fa-project-diagram"></i> Loi de Weibull
+                    </button>
+                    <button class="dist-list-item" data-dist="triangular">
+                        <i class="fas fa-play"></i> Loi Triangulaire
+                    </button>
+                </div>
+
+                <!-- Discrete Distributions -->
+                <div class="dist-list" id="discrete-list">
+                    <button class="dist-list-item" data-dist="binomial">
+                        <i class="fas fa-coins"></i> Loi Binomiale
+                    </button>
+                    <button class="dist-list-item" data-dist="poisson">
+                        <i class="fas fa-fish"></i> Loi de Poisson
+                    </button>
+                    <button class="dist-list-item" data-dist="geometric">
+                        <i class="fas fa-cube"></i> Loi Géométrique
+                    </button>
+                    <button class="dist-list-item" data-dist="hypergeometric">
+                        <i class="fas fa-cubes"></i> Loi Hypergéométrique
+                    </button>
+                </div>
+
+                <!-- Extreme Distributions -->
+                <div class="dist-list" id="extreme-list">
+                    <button class="dist-list-item" data-dist="pareto">
+                        <i class="fas fa-chart-pie"></i> Loi de Pareto
+                    </button>
+                    <button class="dist-list-item" data-dist="gev">
+                        <i class="fas fa-mountain"></i> GEV (Extreme Value)
+                    </button>
+                    <button class="dist-list-item" data-dist="cauchy">
+                        <i class="fas fa-infinity"></i> Loi de Cauchy
+                    </button>
+                    <button class="dist-list-item" data-dist="levy">
+                        <i class="fas fa-rocket"></i> Loi de Lévy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Parameter Form (Dynamic) -->
+            <div class="dist-params-form" id="dist-params-form">
+                <h3 class="form-title">Sélectionnez une distribution</h3>
+                <p class="form-description">Choisissez une loi de probabilité dans la liste ci-dessus pour commencer la
+                    simulation.</p>
+            </div>
+
+            <!-- Number of Simulations -->
+            <div class="form-group">
+                <label class="form-label">
+                    Nombre de Simulations
+                    <span class="param-value" id="n-simulations-value">10000</span>
+                </label>
+                <input type="range" id="n-simulations" class="slider" min="1000" max="100000" step="1000" value="10000">
+            </div>
+
+            <!-- Simulate Button -->
+            <button type="button" class="btn-calculate" id="btn-simulate">
+                <i class="fas fa-play"></i> Simuler
+            </button>
+        </div>
+    </div>
+
+    <!-- Right Panel - Charts and Statistics -->
+    <div class="results-charts-container">
+        <!-- Welcome Message (shown initially) -->
+        <div class="dist-welcome" id="dist-welcome">
+            <div class="welcome-content">
+                <i class="fas fa-chart-bar welcome-icon"></i>
+                <h2>Simulateur de Distributions de Probabilité</h2>
+                <p>Explorez les distributions de probabilité et leurs applications dans la finance quantitative grâce à
+                    des simulations Monte Carlo interactives.</p>
+                <div class="welcome-features">
+                    <div class="welcome-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>18 distributions disponibles</span>
+                    </div>
+                    <div class="welcome-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Visualisations Plotly professionnelles</span>
+                    </div>
+                    <div class="welcome-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Statistiques détaillées en temps réel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container (hidden initially) -->
+        <div class="dist-results" id="dist-results" style="display: none;">
+            <!-- Distribution Info -->
+            <div class="panel dist-info-panel">
+                <div class="panel-header">
+                    <h2 id="dist-title">Distribution</h2>
+                </div>
+                <div class="panel-body">
+                    <p id="dist-description" class="dist-description"></p>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="dist-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-balance-scale"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Moyenne</div>
+                        <div class="stat-value" id="stat-mean">--</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-arrows-alt-h"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Écart-Type</div>
+                        <div class="stat-value" id="stat-std">--</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-area"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Variance</div>
+                        <div class="stat-value" id="stat-variance">--</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-sliders-h"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Médiane</div>
+                        <div class="stat-value" id="stat-median">--</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-water"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Asymétrie</div>
+                        <div class="stat-value" id="stat-skewness">--</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-mountain"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Kurtosis</div>
+                        <div class="stat-value" id="stat-kurtosis">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="dist-charts-grid">
+                <div class="chart-panel">
+                    <div id="histogram-chart" class="dist-chart"></div>
+                </div>
+                <div class="chart-panel">
+                    <div id="cdf-chart" class="dist-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loading-overlay" style="display: none;">
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Simulation en cours...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/distributions.js') }}"></script>
+{% endblock %}
